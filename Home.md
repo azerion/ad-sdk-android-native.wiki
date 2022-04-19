@@ -1,85 +1,137 @@
 # AzerionAds SDK
 AzerionAds SDK has been designed to give developers options for showing Ads from `ImproveDigital` and `AdMob`. Developers can set the priorities between ad networks and set the ad unit ids from the configuration file.
 
-# Unity platform
-## Import Azerion Unity package 
+# Unity
+## Import Azerion Unity package
+
 - via `Assets-> Import Package -> Custom Package...` menu
 
 ## Configure AdMob App ID
+
 - Open Azerion Ads configuration dialog via `AzerionAds -> Configuration` menu
 - Enter AdMob App Id for `Android` and `iOS`
+
 ---
 **NOTE**
-During pre-build and post-build we check AdMob App Id configuration. So if you didn't configure it then during building project plugin will throw exception in console and display the configuration dialog.
+During pre-build and post-build we check AdMob App Id configuration. So if you didn't configure it then during building
+project plugin will throw exception in console and display the configuration dialog.
 ---
 
 ## Configure iOS Project
-After exporting the iOS Xcode project you need to add `SKAdNetworkItems` key with `SKAdNetworkIdentifier` values. For google AdMob it is `cstr6suwn9.skadnetwork` and you must have to add additional buyers identifier.
+
+After exporting the iOS Xcode project you need to add `SKAdNetworkItems` key with `SKAdNetworkIdentifier` values. For
+google AdMob it is `cstr6suwn9.skadnetwork` and you must have to add additional buyers identifier.
+
 ```html
+
 <key>SKAdNetworkItems</key>
-   <array>
-     <dict>
+<array>
+    <dict>
         <key>SKAdNetworkIdentifier</key>
         <string>cstr6suwn9.skadnetwork</string>
-      </dict>
+    </dict>
     <array>
 ```
+
 ## Dependency management
+
 For dependency resolution we are using `External Dependency Manager for Unity(EDM4U)`.
+
 ### For Android dependency management
-- Uncheck EDM4U `gradleTemplate.properties` patching from `Assets > External Dependency Manager > Android Resolver > Settings`
-- Open the file `baseProjectTemplate.gradle` file in `Assets/Plugins/Android`. If you don't have such a file, go to `Project Settings->Publishing Settings` and enable the baseProjectTemplate gradle option.
+
+- Uncheck EDM4U `gradleTemplate.properties` patching
+  from `Assets > External Dependency Manager > Android Resolver > Settings`
+- Open the file `baseProjectTemplate.gradle` file in `Assets/Plugins/Android`. If you don't have such a file, go
+  to `Project Settings->Publishing Settings` and enable the baseProjectTemplate gradle option.
 - Add or merge the following section.
+
 ```config
     allprojects {
-...
+        ...
         repositories {
-          google()
-          jcenter()
-          flatDir {
-          dirs "${project(':unityLibrary').projectDir}/libs"
-          }
-          mavenCentral()
-          maven { url "https://jitpack.io" }
+        google()
+        jcenter()
+        flatDir {
+        dirs "${project(':unityLibrary').projectDir}/libs"
         }
-    }
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+        }
+        }
 ```
+
 - Add `mainTemplate.gradle`. Go to `Project Settings->Publishing Settings` and enable the mainTemplate gradle option.
-- `Assets/Azerion/Ads/Editor/AzerionAdsDependencies.xml` file has already contains the necessary dependencies for Azerion android Ads SDK. If you need to add new one or change the version of an existing one, you can do there.
+- `Assets/Azerion/Ads/Editor/AzerionAdsDependencies.xml` file has already contains the necessary dependencies for
+  Azerion android Ads SDK. If you need to add new one or change the version of an existing one, you can do there.
+
 ```config
+
 <dependencies>
     <androidPackages>
-        <androidPackage spec="com.google.android.gms:play-services-ads:20.3.0" />
-        <androidPackage spec="com.google.code.gson:gson:2.8.5" />
-        <androidPackage spec="io.reactivex.rxjava2:rxandroid:2.1.1" />
-        <androidPackage spec="io.reactivex.rxjava2:rxjava:2.2.19" />
-        <androidPackage spec="com.squareup.picasso:picasso:2.71828" />
-        <androidPackage spec="com.google.android.exoplayer:exoplayer-core:2.13.2" />
-        <androidPackage spec="com.google.android.exoplayer:exoplayer-ui:2.13.2" />
-        <androidPackage spec="com.google.android.exoplayer:extension-ima:2.13.2" />
-        <androidPackage spec="com.google.android.gms:play-services-ads-identifier:17.0.0" />
-        <androidPackage spec="com.google.android.gms:play-services-location:17.0.0" />
-        <androidPackage spec="com.android.installreferrer:installreferrer:2.1" />
+        <androidPackage spec="com.google.android.gms:play-services-ads:20.3.0"/>
+        <androidPackage spec="com.google.code.gson:gson:2.8.5"/>
+        <androidPackage spec="io.reactivex.rxjava2:rxandroid:2.1.1"/>
+        <androidPackage spec="io.reactivex.rxjava2:rxjava:2.2.19"/>
+        <androidPackage spec="com.squareup.picasso:picasso:2.71828"/>
+        <androidPackage spec="com.google.android.exoplayer:exoplayer-core:2.13.2"/>
+        <androidPackage spec="com.google.android.exoplayer:exoplayer-ui:2.13.2"/>
+        <androidPackage spec="com.google.android.exoplayer:extension-ima:2.13.2"/>
+        <androidPackage spec="com.google.android.gms:play-services-ads-identifier:17.0.0"/>
+        <androidPackage spec="com.google.android.gms:play-services-location:17.0.0"/>
+        <androidPackage spec="com.android.installreferrer:installreferrer:2.1"/>
     </androidPackages>
     <iosPods>
-      ...
+        ...
     </iosPods>
 
 </dependencies>
 ```
 
 ### iOS Dependency Management
+
 Install cocoapods in your Mac using following command:
 
 `$ sudo gem install cocoapods`
- 
-Enable cocoapods integration from 
+
+Enable cocoapods integration from
 
 `Assets --> External Dependency Management --> iOS Resolver --> Settings`
 
 Update the `AzerionAdsDependencies.xml` file with required third party dependencies if needed.
 
+```config
+<dependencies>
+    <androidPackages>
+        ...
+    </androidPackages>
+    <iosPods>
+        <iosPod name="Google-Mobile-Ads-SDK" version="~> 8.8.0" bitcodeEnabled="true"
+                minTargetSdk="6.0" addToAllTargets="false" />
+        <iosPod name="GoogleAds-IMA-iOS-SDK" version="~> 3.14.3" bitcodeEnabled="true"
+                minTargetSdk="6.0" addToAllTargets="false" />
+    </iosPods>
+
+</dependencies>
+```
+## Create the SDK default ad config
+
+### Android
+
+At runtime SDK downloads the ad configuration for the app based on the`Package Name`. You can create a offline default
+ad configuration file for the app via `AzerionAds -> Configuration -> Android -> Create configuration` options. What it
+does that behind the scene it download the current snapshot of the SDK config for this app from backend and
+create the `default_azerion_sdk_config.json` file in `/Assets/Azerion/Ads/Editor/Configuration/Android` directory. Whenever SDK
+failed to fetch the ad configuration from backend it will use the offline default ad config for ad serving.<br>
+![](https://github.com/azerion/ad-sdk/blob/main/readmeResources/create_config.png)
+### iOS
+
+Same for iOS, SDK downloads the ad configuration for the app based on the`Bundle Identifier`. You can create a offline default
+ad configuration file for the app via `AzerionAds -> Configuration -> iOS -> Create configuration` options. It
+creates the `default_azerion_sdk_config.json` file in `/Assets/Azerion/Ads/Editor/Configuration/iOS` directory.<br>
+
+![](https://github.com/azerion/ad-sdk/blob/main/readmeResources/create_config_ios.png)
 ## Initialize Azerion Ads SDK
+
 ```c#
 public class AzerionAdsController : MonoBehaviour
 {
@@ -104,11 +156,14 @@ public class AzerionAdsController : MonoBehaviour
     ...
   }
 ```
+
 ---
 **NOTE**
 You can only request Ad after SDK successfully finished initialization.
 ---
+
 ## Banner Ad
+
 ```c#
 public class AzerionAdsController : MonoBehaviour
 {
@@ -152,7 +207,9 @@ public class AzerionAdsController : MonoBehaviour
     ...
 }
 ```
+
 ## Interstitial Ad
+
 ```c#
 public class AzerionAdsController : MonoBehaviour
 {
@@ -194,12 +251,15 @@ public class AzerionAdsController : MonoBehaviour
     ...
 }
 ```
+
 ---
 **NOTE**
-ImproveDigital first try to fill the interstitial placement with video ad if no video ad is available then it try to fill it with static interstitial. Fot this reason we are taking two Ad Unit Ids.
+ImproveDigital first try to fill the interstitial placement with video ad if no video ad is available then it try to
+fill it with static interstitial. Fot this reason we are taking two Ad Unit Ids.
 ---
 
 ## Rewarded Ad
+
 ```c#
 public class AzerionAdsController : MonoBehaviour
 {
@@ -247,6 +307,32 @@ public class AzerionAdsController : MonoBehaviour
     }
     ...
 }
+```
+#AdMob FullScreen Ad Scaling Issue on Android
+![](https://github.com/azerion/ad-sdk/blob/main/readmeResources/admob_reward_video.png)
+
+If you use the following `resolution and presentation` setting in your game then you may face the above problem, because by default AdMob use `Translucent` theme for it's `AdActivity` which allow see through.<br/><br/>
+![](https://github.com/azerion/ad-sdk/blob/main/readmeResources/game_resulation_setting.png)
+
+To solve this problem you have to override the `Translucent` behaviour of the `AdActivity`
+Here are the steps you need to follow
+- Add `Custom Main Manifest` <br/><br/>
+  
+  ![](https://github.com/azerion/ad-sdk/blob/main/readmeResources/custom_main_manifest.png) <br/><br/>
+
+- Override `Translucent` behaviour of the `AdActivity`
+```config
+<manifest package="com.unity3d.player" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  ...
+  <application>
+    ...
+    <activity
+                android:name="com.google.android.gms.ads.AdActivity"
+                android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+                tools:replace="android:theme" />
+    ..
+  </application>
+</manifest>
 ```
 # Android platform
 
@@ -527,23 +613,16 @@ Add an UIView as a subview and assign `AZABannerView` as class of that view from
 ```
 ```objective-c
     self.bannerView.adUnitId = @"YOUR_BANNER_AD_UNIT_ID_HERE"
+    self.bannerView.adSize = kAZASizeFullBanner;
     self.bannerView.rootViewController = self;
     self.bannerView.delegate = self;
 ```
 ### Programmatically
 ```objective-c
-    self.bannerView = [[AZABannerView alloc] initWithAdSize:BannerAdSize.FullBanner origin:CGPointMake(0, 0)];
+    self.bannerView = [[AZABannerView alloc] initWithAdSize:kAZASizeFullBanner];
     self.bannerView.adUnitId = @"YOUR_BANNER_AD_UNIT_ID_HERE"
     self.bannerView.rootViewController = self;
     self.bannerView.delegate = self;
-```
- - Load Banner Ad
- ```Java
- bannerAdView.loadAd();
- ```
-  - Destroy : when you longer needed the BannerAdView it's better to destroy it for avoding memory leak.
-```Java
-bannerAdView.destroy();
 ```
 Implement AZABannerViewDelegate delegates
 ```objective-c
